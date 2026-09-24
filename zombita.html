@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Zombita — Research Implementation</title>
+<title>Zombita — The Research Instrument</title>
+<meta name="description" content="Zombita: a self-learning agent that administers a live Project Zomboid community under bounded, audited authority.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -19,11 +20,6 @@
   .zp.p2 .pnum { color: var(--p2); }
   .zp.p3 .pnum { color: var(--p3); }
   .ptitle { font-family: 'Source Serif 4', serif; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; line-height: 1.35; }
-  .prq { font-family: 'Spectral', serif; font-size: 12px; color: var(--ink-light); font-style: italic; margin-bottom: 6px; line-height: 1.45; }
-  .pimpl-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; font-weight: 500; margin-bottom: 3px; }
-  .zp.p1 .pimpl-label { color: var(--p1); }
-  .zp.p2 .pimpl-label { color: var(--p2); }
-  .zp.p3 .pimpl-label { color: var(--p3); }
   .pimpl { font-size: 12px; color: var(--ink-mid); line-height: 1.6; font-weight: 300; }
 
   .scale { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--parchment-warm); border: 1px solid var(--rule); margin-bottom: 16px; }
@@ -39,24 +35,33 @@
   .comp-desc { font-size: 12px; color: var(--ink-mid); line-height: 1.6; font-weight: 300; margin-bottom: 5px; }
   .comp-spec { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-light); background: var(--parchment); border: 1px solid var(--rule-light); padding: 4px 8px; line-height: 1.5; }
 
+  .principle { border: 1px solid var(--scholar-border); border-left: 3px solid var(--scholar); background: var(--scholar-light); padding: 14px 16px; margin-bottom: 12px; }
+  .principle-q { font-family: 'Spectral', serif; font-size: 16px; font-style: italic; color: var(--scholar); line-height: 1.5; margin-bottom: 8px; }
+  .principle-body { font-size: 12px; color: var(--ink-mid); line-height: 1.65; font-weight: 300; }
+  .principle-code { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--scholar-mid); background: var(--parchment); border: 1px solid var(--rule-light); padding: 5px 9px; margin: 8px 0; display: inline-block; }
+
+  .loop-line { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-light); background: var(--parchment-warm); border: 1px solid var(--rule); padding: 9px 12px; line-height: 1.8; margin-bottom: 12px; }
+
+  .ev-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12px; }
+  .ev-table th { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+  .ev-table td { padding: 7px 8px; border-bottom: 1px solid var(--rule-light); color: var(--ink-mid); line-height: 1.55; font-weight: 300; vertical-align: top; }
+  .ev-table td:first-child { font-weight: 600; color: var(--ink); width: 30%; }
+  .ev-table td:last-child { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--scholar-mid); width: 18%; }
+
   @media (max-width: 680px) {
     .pillars-grid { grid-template-columns: 1fr; }
-    .pnum { font-size: 10px; }
-    .ptitle { font-size: 14px; }
-    .prq { font-size: 12px; }
-    .pimpl-label { font-size: 10px; }
-    .pimpl { font-size: 12px; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .scale { grid-template-columns: repeat(2, 1fr); }
+    .scale-cell { border-bottom: 1px solid var(--rule-light); }
     .snum { font-size: 22px; }
     .slabel { font-size: 8px; }
-    .comp-title { font-size: 14px; }
-    .comp-desc { font-size: 12px; }
-    .comp-spec { font-size: 10px; }
+    .ev-table td:first-child, .ev-table td:last-child { width: auto; }
   }
 </style>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Zombita — Research Implementation">
-  <meta property="og:description" content="">
-  <meta property="og:url" content="https://phd.ritwiksharma.com/">
+  <meta property="og:title" content="Zombita — The Research Instrument">
+  <meta property="og:description" content="A self-learning agent that administers a live Project Zomboid community. The model proposes; a deterministic engine disposes.">
+  <meta property="og:url" content="https://phd.ritwiksharma.com/zombita.html">
   <meta property="og:image" content="https://phd.ritwiksharma.com/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -105,11 +110,11 @@
   <div class="margin">
     <div class="margin-label">Research System</div>
     <div class="margin-dot"></div>
-    <div class="margin-section">Pillar Map</div>
+    <div class="margin-section">Principle</div>
     <div class="margin-dot"></div>
-    <div class="margin-section">Scale</div>
+    <div class="margin-section">The Loop</div>
     <div class="margin-dot"></div>
-    <div class="margin-section">Components</div>
+    <div class="margin-section">Evidence</div>
   </div>
 
   <div class="content">
@@ -118,92 +123,144 @@
       <div class="doc-header-inner">
         <div>
           <div class="doc-title"><em>Zombita</em></div>
-          <div class="doc-sub">Research Implementation · Production Multi-Agent Platform · Ritwik Sharma</div>
+          <div class="doc-sub">A Self-Learning Agent Administering a Live Game World · Ritwik Sharma</div>
         </div>
         <div class="meta-col">
-          <div class="meta-line">Developer <span>Ritwik Sharma</span></div>
-          <div class="meta-line">Status <span>Production · 2024–ongoing</span></div>
-          <div class="meta-line">Stack <span>Python · PostgreSQL · Next.js · Lua</span></div>
-          <div class="meta-line">Context <span>Discord · Web · Game Server (RCON)</span></div>
+          <div class="meta-line">Built by <span>Ritwik Sharma (solo)</span></div>
+          <div class="meta-line">Status <span>Live · player-facing seasons since July 2026</span></div>
+          <div class="meta-line">Community <span>Private Project Zomboid (Build 42) server</span></div>
+          <div class="meta-line">Stack <span>Python · FastAPI · PostgreSQL · Next.js · Lua</span></div>
           <div class="meta-line">Repository <span><a href="https://github.com/Ritwiksharma097/Zombita-PhD" target="_blank">github.com/Ritwiksharma097/Zombita-PhD</a></span></div>
-          <div class="meta-line">Documentation <span><a href="https://docs.google.com/document/d/1iBRQ1GAiwaiNtqzej_oCIdnx26S_KK9s/edit?usp=drive_link" target="_blank">Read Full Docs (136 pages) →</a></span></div>
+          <div class="meta-line">Documentation <span><a href="https://docs.google.com/document/d/1iBRQ1GAiwaiNtqzej_oCIdnx26S_KK9s/edit?usp=drive_link" target="_blank">Read Full Docs →</a></span></div>
         </div>
       </div>
     </div>
 
     <div class="doc-banner" style="border-color:#c8a84b;">
       <div class="doc-banner-label">Full Documentation Available</div>
-      <a href="https://docs.google.com/document/d/1iBRQ1GAiwaiNtqzej_oCIdnx26S_KK9s/edit?usp=drive_link" target="_blank" class="doc-banner-link" style="color:#c8a84b;border-color:#c8a84b;" onmouseover="this.style.background='#c8a84b';this.style.color='#0a0a0a'" onmouseout="this.style.background='transparent';this.style.color='#c8a84b'">Read Complete Technical Documentation (136 pages) →</a>
+      <a href="https://docs.google.com/document/d/1iBRQ1GAiwaiNtqzej_oCIdnx26S_KK9s/edit?usp=drive_link" target="_blank" class="doc-banner-link" style="color:#c8a84b;border-color:#c8a84b;" onmouseover="this.style.background='#c8a84b';this.style.color='#0a0a0a'" onmouseout="this.style.background='transparent';this.style.color='#c8a84b'">Read Complete Technical and Architecture Documentation →</a>
     </div>
 
     <div class="context-block">
       <div class="ctx-kicker">Research Context</div>
-      <div class="ctx-text">Zombita is the production system underlying the PhD research proposal on emergent narrative in multi-agent systems. It was not built to demonstrate the research — it was built independently, and the research question emerged from observing what it already did. The three research pillars map directly onto architectural decisions made before any formal research framing existed.</div>
+      <div class="ctx-text">Zombita is the administrative layer of a private Project Zomboid community: a Discord agent, a web backend and community site, and a suite of custom in-game mods, sharing one PostgreSQL database of roughly one hundred tables. She perceives every message, forms a nightly per-person read in her own voice, keeps four distinct affective gauges toward the people she deals with, consolidates what she learns into a versioned living memory, adjudicates player claims with real stakes, and runs a closed-loop economy on an in-game-month heartbeat. The doctoral work is not to build this system. It is to turn it into a research instrument.</div>
     </div>
 
-    <div class="sec"><div class="sec-rule"></div><div class="sec-title">Research Pillar Mapping — Implementation to Proposal</div></div>
+    <div class="sec"><div class="sec-rule"></div><div class="sec-title">The Governing Principle — The Model Proposes, the Engine Disposes</div></div>
 
-    <div class="pillars-grid">
-      <div class="zp p1">
-        <div class="pnum">Pillar I</div>
-        <div class="ptitle">Epistemic State Modeling &amp; Information Reliability</div>
-        <div class="prq">RQ1 &amp; RQ2: How does information reliability variance affect emergent social network structure?</div>
-        <div class="pimpl-label">Implementation in Zombita</div>
-        <div class="pimpl">4-layer memory architecture where each layer has distinct reliability and TTL characteristics: channel buffers (30-message RAM deque), user buffers (cross-channel awareness), conversation history (48hr TTL), and persistent reputation store (PostgreSQL). Each agent accesses different information states — partial information instantiated as a structural property, not a parameter.</div>
-      </div>
-      <div class="zp p2">
-        <div class="pnum">Pillar II</div>
-        <div class="ptitle">Trust Modeling &amp; Social Structure Propagation</div>
-        <div class="prq">RQ2: What trust mechanisms are necessary for socially coherent emergent behavior?</div>
-        <div class="pimpl-label">Implementation in Zombita</div>
-        <div class="pimpl">Nightly reputation pipeline reads 7 days of behavioral event logs per active user and generates a personality archetype and written AI opinion stored in PostgreSQL. Agent behavior modifies its reputation state, which modifies how the system interacts with it in subsequent cycles. Social structure emerges from behavioral history, not authored profiles.</div>
-      </div>
-      <div class="zp p3">
-        <div class="pnum">Pillar III</div>
-        <div class="ptitle">Consequence Permanence &amp; Narrative Weight</div>
-        <div class="prq">RQ3: How does irreversibility interact with information reliability to affect narrative quality?</div>
-        <div class="pimpl-label">Implementation in Zombita</div>
-        <div class="pimpl">Three distinct permanence mechanisms in production: 40% of every shop transaction permanently burned; debt tracked per player, never resets; session-scoped economic data never deleted. The NPC campaign framework tracks player choices with UUID-based identity persistence — choices alter available dialogue irreversibly.</div>
+    <div class="principle">
+      <div class="principle-q">The language model never holds the lever. It can only propose. A deterministic engine decides whether a proposal executes, and the engine is the only thing that can act.</div>
+      <div class="principle-body">
+        The model&rsquo;s tools for any consequential action do not perform it. They record a structured proposal of what she wants to do and why. Ordinary deterministic code holds the connection to the game server, the treasury and the item-grant pipeline, and every consequential action passes through one function:
+        <br><span class="principle-code">authorize(action, actor) → (allowed, reason)</span><br>
+        Today it implements the most conservative policy available: an action executes only when an authorised human admin confirms it. As autonomy is earned, only the body of this function changes, from &ldquo;a human confirmed this&rdquo; to &ldquo;this action, by this agent, with this track record, in this context, clears the bar.&rdquo; Disruptive operations are warn-first by construction, the most destructive require a typed confirmation phrase, and every proposal is written to a permanent audit record. That record is both the accountability surface today and the evidence base for opening the gate later.
       </div>
     </div>
 
-    <div class="sec"><div class="sec-rule"></div><div class="sec-title">System Scale — Production Evidence</div></div>
+    <div class="sec"><div class="sec-rule"></div><div class="sec-title">The Administrative Faculties as One Loop</div></div>
 
-    <div class="scale">
-      <div class="scale-cell"><div class="snum">4</div><div class="slabel">Memory layers, distinct reliability</div></div>
-      <div class="scale-cell"><div class="snum">4</div><div class="slabel">Concurrent AI pipelines, dual-model</div></div>
-      <div class="scale-cell"><div class="snum">9</div><div class="slabel">Custom Lua mods, production deployed</div></div>
-      <div class="scale-cell"><div class="snum">30+</div><div class="slabel">PostgreSQL tables, designed from scratch</div></div>
-      <div class="scale-cell"><div class="snum">136</div><div class="slabel">Pages of technical documentation</div></div>
-    </div>
-
-    <div class="sec"><div class="sec-rule"></div><div class="sec-title">Key Architectural Components</div></div>
+    <div class="loop-line">perceive &rarr; form a nightly read of each person &rarr; the read moves trust, reputation and tomorrow&rsquo;s attention &rarr; trust governs whether she acts for someone &rarr; everything is consolidated nightly into a living memory &rarr; perceive</div>
 
     <div class="comp-grid">
       <div class="comp">
-        <div class="comp-title">Economy Engine — Emergent Pricing <span class="comp-badge">Pillars I · III</span></div>
-        <div class="comp-desc">Closed-loop financial simulation where prices emerge from four compounding factors without admin intervention. Demonstrates emergent economic behavior driven entirely by agent interaction patterns — the same mechanism the PhD framework applies to social narrative.</div>
-        <div class="comp-spec">Price = Base × Treasury × Demand × Wealth × Recession<br>40% permanent burn · 5-state treasury machine · self-correcting loop</div>
+        <div class="comp-title">Perception <span class="comp-badge">deterministic</span></div>
+        <div class="comp-desc">A rule-based scorer runs on every message and decides two things in one cheap pass: whether she should respond, and whether the message is worth remembering. Noise is dropped before any model is called. When she does speak, the model receives a context hint saying why the message mattered, so code decides salience and the model only renders the reply.</div>
+        <div class="comp-spec">Tier 1 direct address 0.90–1.00 · Tier 2 panic / drama / question to the room 0.55–0.75 · Tier 3 soft signal 0.15–0.35 · Tier 4 noise 0.00, no model called</div>
       </div>
       <div class="comp">
-        <div class="comp-title">NPC Campaign Framework <span class="comp-badge">Pillars I · II</span></div>
-        <div class="comp-desc">Named agents with UUID-based identity persistence across system restarts. Scripted multi-line dialogue with persistent player choice tracking written to PostgreSQL. Group membership gating. The working agent architecture the PhD proposal formalises and extends.</div>
-        <div class="comp-spec">9 named NPC agents · persistent UUID identity · choice history in DB · group-gated interaction</div>
+        <div class="comp-title">Identity Resolution <span class="comp-badge">refuse over guess</span></div>
+        <div class="comp-desc">One resolver maps any handle (nickname, in-game name, display name, lore alias) to one canonical person. When a name fits more than one person it does not pick the likeliest; it surfaces the collision and the action refuses to proceed silently. Asking costs one interaction; guessing wrong costs an irreversible action against the wrong person.</div>
+        <div class="comp-spec">resolve / ask / refuse · ambiguous item or recipient → disambiguation picker</div>
       </div>
       <div class="comp">
-        <div class="comp-title">Reputation Pipeline — Behavioral Archetypes <span class="comp-badge">Pillar II</span></div>
-        <div class="comp-desc">Nightly batch process reads 7 days of event logs per active user and generates a personality archetype and written AI opinion stored per player in PostgreSQL. Production implementation of trust propagation from behavioral signal — without direct self-reporting or authored profiles.</div>
-        <div class="comp-spec">7-day event window · GPT-4o-mini batch · archetype + written opinion · surfaced on web profile</div>
+        <div class="comp-title">The Read of a Person <span class="comp-badge">nightly</span></div>
+        <div class="comp-desc">Every active day, for each active member, she forms a private read in her own voice, using the captured messages themselves, the person&rsquo;s real words and why each stood out, not event counts. It yields an archetype, a revised first-person opinion and a reputation change. Over a season this becomes an evidence-grounded theory of every regular, checkable against the verbatim record beneath it.</div>
+        <div class="comp-spec">archetype · first-person opinion · reputation delta · revised, not overwritten</div>
       </div>
       <div class="comp">
-        <div class="comp-title">AI Architecture — Dual-Model Design <span class="comp-badge">Pillar I</span></div>
-        <div class="comp-desc">Four concurrent pipelines using two models: GPT-4o-mini for high-value low-frequency interactions; Qwen3 8B local inference for high-frequency passive perception. Per-model memory scope differs — instantiating the partial information architecture at the AI layer itself.</div>
-        <div class="comp-spec">Cloud: full personality context, 15-msg history, 48hr TTL · Local: silent failure by design</div>
+        <div class="comp-title">Four Affective Gauges <span class="comp-badge">hidden</span></div>
+        <div class="comp-desc">Mood is a volatile global register that colours her voice but is firewalled from decisions. Disposition is a slow per-person climate. Trust answers whether she would take your word. Respect answers whether you have earned her effort. They stay separate because collapsing them loses the distinctions an administrator makes. Trust gates whether a request is honoured at all, the social analogue of the authorisation seam.</div>
+        <div class="comp-spec">mood · disposition · trust · respect — all keyed to the canonical person, none shown to players</div>
+      </div>
+      <div class="comp">
+        <div class="comp-title">The Nightly Pipeline <span class="comp-badge">bounded cost</span></div>
+        <div class="comp-desc">Notable moments accrue to a daily buffer at zero model cost. A cheap model distils the buffer into a dated summary. A strong model reads a bounded window of recent summaries and writes a reflection, which on a calm night is allowed to say that nothing needs attention. Periodically the strongest model performs the only operation allowed to rewrite, consolidating pending notes into a new version of the living memory.</div>
+        <div class="comp-spec">summaries kept verbatim · memory read-only to the world · every version retained</div>
+      </div>
+      <div class="comp">
+        <div class="comp-title">Economy and Treasury <span class="comp-badge">in-game-month heartbeat</span></div>
+        <div class="comp-desc">A closed loop with a central treasury: prices move inside authored bands with treasury state, demand, player wealth and recession; taxes rise as the treasury falls; scarcity is real; part of every transaction is destroyed. Once per in-game month she makes a single bounded judgment over a compact digest, which the engines execute across the catalogue at no marginal model cost.</div>
+        <div class="comp-spec">final price = base × treasury × demand × wealth × recession × her factor, clamped to the tier band</div>
+      </div>
+      <div class="comp">
+        <div class="comp-title">Judgment Engine <span class="comp-badge">filter, then judge</span></div>
+        <div class="comp-desc">She adjudicates player claims with real stakes, such as &ldquo;I lost my item, can I have it back?&rdquo;. A cheap model does the token-heavy reading and distils an evidence brief; a strong model gives a verdict over a few hundred pre-digested tokens, weighed against the player&rsquo;s history and standing. The safe default is to propose to a human rather than act.</div>
+        <div class="comp-spec">grant · deny · suspicious · any failure → suspicious → escalate to a human</div>
+      </div>
+      <div class="comp">
+        <div class="comp-title">Live Admin Channel <span class="comp-badge">peer operator</span></div>
+        <div class="comp-desc">A dedicated channel where she sits as a fifth admin, watching the human team run the server and learning the craft. A free pre-filter and a small fixed-window check decide whether she speaks; when she does, she first investigates with read-only tools (server status, console digest, log slices) and answers from the evidence. Every decision to speak or stay silent is logged.</div>
+        <div class="comp-spec">read-only toolkit · proposals only for actions · fixed windows + rolling summary = flat cost</div>
+      </div>
+    </div>
+
+    <div class="sec"><div class="sec-rule"></div><div class="sec-title">What Runs, What Is Gated, What Accumulates</div></div>
+
+    <div class="pillars-grid">
+      <div class="zp p1">
+        <div class="pnum">Runs autonomously</div>
+        <div class="ptitle">No human in the loop per decision</div>
+        <div class="pimpl">Pricing, taxation, scarcity, sinks and the monthly economic judgment. Perception on every message. Identity and item resolution (resolve, ask or refuse). The nightly summary, reflection and memory consolidation. The per-person read and the affective gauges.</div>
+      </div>
+      <div class="zp p2">
+        <div class="pnum">Gated by design</div>
+        <div class="ptitle">Human confirmation required</div>
+        <div class="pimpl">Consequential server actions (broadcasts, restarts, stops, world resets, config edits), item grants, whitelist and access changes, and claim verdicts. This is the safety mechanism working as intended, and the mechanism that produces the evidence RQ1 needs.</div>
+      </div>
+      <div class="zp p3">
+        <div class="pnum">Accumulating</div>
+        <div class="ptitle">The record the research reads</div>
+        <div class="pimpl">A permanent audit of every proposal and its outcome, the versioned living memory, nightly reflections, per-person reads, and verbatim daily summaries beneath them. The same infrastructure that keeps the system accountable is the researcher&rsquo;s evidence base.</div>
+      </div>
+    </div>
+
+    <div class="sec"><div class="sec-rule"></div><div class="sec-title">What the System Records — Standing Data Sources</div></div>
+
+    <table class="ev-table">
+      <tr><th>Source</th><th>Form</th><th>Supports</th></tr>
+      <tr><td>Authorisation audit record</td><td>Every proposal: content, stated reasoning, whether authorised, by whom, outcome</td><td>RQ1</td></tr>
+      <tr><td>Versioned living memory</td><td>Every version retained, with pending notes and consolidation events</td><td>RQ2</td></tr>
+      <tr><td>Per-person nightly reads</td><td>Archetype, first-person opinion and reputation change, with the evidence cited</td><td>RQ2</td></tr>
+      <tr><td>Daily summaries and verbatim capture</td><td>Kept permanently as ground truth beneath the interpreted layer</td><td>RQ2 · RQ3 accuracy audit</td></tr>
+      <tr><td>Economy and gauge time series</td><td>Treasury state, prices, trust, disposition and respect over time</td><td>Context for decisions</td></tr>
+      <tr><td>Admin-channel decisions</td><td>Every gate decision to speak or stay silent, and why</td><td>RQ1</td></tr>
+    </table>
+
+    <div class="sec"><div class="sec-rule"></div><div class="sec-title">System Scale</div></div>
+
+    <div class="scale">
+      <div class="scale-cell"><div class="snum">~100</div><div class="slabel">PostgreSQL tables, one shared database</div></div>
+      <div class="scale-cell"><div class="snum">3</div><div class="slabel">Connected surfaces: Discord, web, game server</div></div>
+      <div class="scale-cell"><div class="snum">4</div><div class="slabel">Hidden affective gauges per person</div></div>
+      <div class="scale-cell"><div class="snum">60</div><div class="slabel">Day seasonal cycle</div></div>
+      <div class="scale-cell"><div class="snum">20–30</div><div class="slabel">Active members in a population of hundreds</div></div>
+    </div>
+
+    <div class="comp-grid">
+      <div class="comp">
+        <div class="comp-title">Model Strategy <span class="comp-badge">cost scales with time</span></div>
+        <div class="comp-desc">A cheap, fast model handles high-frequency conversation. Careful models see only small, pre-filtered inputs on a slow clock: once a night, once an in-game month, or once per escalated claim. She speaks constantly and cheaply, and reasons rarely and well.</div>
+        <div class="comp-spec">Live conversation: GPT-4o-mini · Summaries: Claude Haiku · Reflection, admin replies, pricing, judgment: Claude Sonnet</div>
+      </div>
+      <div class="comp">
+        <div class="comp-title">In-Game Presence <span class="comp-badge">custom mod suite</span></div>
+        <div class="comp-desc">Custom Build 42 mods put the economy and events on the map: kiosk shops against the live wallet, horde events, treasure hunts, leaderboards, a bus network and an admin control panel. The bot and the mods talk through file-based IPC on the same host, which is crash-safe and executes each command exactly once.</div>
+        <div class="comp-spec">Lua mods · JSON command files · consume-on-read · RCON for server control</div>
       </div>
     </div>
 
     <div class="doc-footer">
-      <div class="doc-footer-l">Zombita · Research Implementation · Ritwik Sharma · April 2026</div>
+      <div class="doc-footer-l">Zombita · Research Instrument · Ritwik Sharma · September 2026</div>
       <div class="doc-footer-r"><a href="https://github.com/Ritwiksharma097/Zombita-PhD" target="_blank">github.com/Ritwiksharma097/Zombita-PhD</a> &nbsp;·&nbsp; <a href="https://phd.ritwiksharma.com/" target="_blank">phd.ritwiksharma.com</a></div>
     </div>
 

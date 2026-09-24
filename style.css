@@ -487,6 +487,20 @@ html, body {
 .p2 .pillar-num { color: var(--p2); }
 .p3 .pillar-num { color: var(--p3); }
 
+/* Fourth research question (reuses the game palette) */
+.pillar.p4 { background: var(--game-bg); border-color: var(--game-border); border-left: 3px solid var(--game); }
+.p4 .pillar-num { color: var(--game); }
+.nav-card.p4 { border-top-color: var(--game); }
+.pillar-row.four { grid-template-columns: 1fr 1fr; }
+.pillar-note {
+  font-family: 'Spectral', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-light);
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
 .pillar-title {
   font-family: 'Spectral', serif;
   font-size: 14px;
@@ -834,6 +848,7 @@ html, body {
   .about-inner { grid-template-columns: 1fr; gap: 20px; }
   .pillars { padding: 28px 16px; }
   .pillar-row { grid-template-columns: 1fr; }
+  .pillar-row.four { grid-template-columns: 1fr; }
 
   /* Site footer */
   .site-footer { padding: 20px 16px; }

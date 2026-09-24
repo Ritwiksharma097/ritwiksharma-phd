@@ -158,7 +158,7 @@
 
     <div class="context-block">
       <div class="ctx-kicker">Purpose of This Document</div>
-      <div class="ctx-text">This document describes the agent architecture underlying the Prison Sandbox simulation — a working research prototype demonstrating how autonomous agents with private motivations, unreliable information, and social relationships produce emergent narrative behavior. The simulation is a concrete implementation of the central research question: how information reliability, as a first-class design variable, drives the emergence of social structure and narrative coherence in multi-agent systems.</div>
+      <div class="ctx-text">This document describes the controlled agent prototype behind Prison Sandbox: a seeded, reproducible simulation in which agents with private motivations, unreliable information and social relationships produce emergent narrative behaviour. Its most important product is a measurement instrument. The Watcher layer records ground truth and measures the gap between it and what each agent believes, the same belief-versus-record gap the live Zombita system is audited for, where interpreted memory is checked against the verbatim record beneath it. The prototype predates the current doctoral framing and is kept here as the origin of that instrument.</div>
     </div>
 
     <div class="sec"><div class="sec-rule"></div><div class="sec-title">The Agent — Core Architecture</div></div>
@@ -383,15 +383,15 @@
 
     <table class="prop-table">
       <tr>
-        <td class="pt-a">Information Reliability (RQ1)</td>
+        <td class="pt-a">Information Reliability</td>
         <td class="pt-b">Truth rate: a fixed, hidden float per agent. Governs whether transmissions are honest, distorted, or planted. Varies continuously from 0.0 to 1.0.</td>
       </tr>
       <tr>
-        <td class="pt-a">Trust Modeling (RQ2)</td>
+        <td class="pt-a">Trust Modeling</td>
         <td class="pt-b">Per-agent trust scores seeded randomly and updated through interaction. Governs perception discounting, sharing thresholds, and belief acceptance. Asymmetric and non-transitive.</td>
       </tr>
       <tr>
-        <td class="pt-a">Consequence Permanence (RQ3)</td>
+        <td class="pt-a">Consequence Permanence</td>
         <td class="pt-b">Deferred action queue. Actions planted on Day N execute on Day N+K. Outcomes — caught, escaped, shot, warned — are irreversible within the run.</td>
       </tr>
     </table>
@@ -426,7 +426,7 @@
     </div>
 
     <div class="doc-footer">
-      <div class="doc-footer-l">Agent Simulation · Technical Documentation · Ritwik Sharma · April 2026</div>
+      <div class="doc-footer-l">Agent Simulation · Technical Documentation · Ritwik Sharma · September 2026</div>
       <div class="doc-footer-r"><a href="https://phd.ritwiksharma.com/" target="_blank">phd.ritwiksharma.com</a> &nbsp;·&nbsp; <a href="https://github.com/Ritwiksharma097/Zombita-PhD" target="_blank">GitHub: Zombita</a></div>
     </div>
 
