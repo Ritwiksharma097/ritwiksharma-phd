@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Zombita — The Research Instrument</title>
-<meta name="description" content="Zombita: a self-learning agent that administers a live Project Zomboid community under bounded, audited authority.">
+<meta name="description" content="Zombita: a self-learning agent in a live Project Zomboid community, who since 7 December 2026 holds part of the admin job, handed over one kind of action at a time.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -60,7 +60,7 @@
 </style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zombita — The Research Instrument">
-  <meta property="og:description" content="A self-learning agent that administers a live Project Zomboid community. The model proposes; a deterministic engine disposes.">
+  <meta property="og:description" content="A self-learning agent in a live Project Zomboid community. The language model can only suggest an action, and a deterministic engine decides.">
   <meta property="og:url" content="https://phd.ritwiksharma.com/zombita.html">
   <meta property="og:image" content="https://phd.ritwiksharma.com/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -123,49 +123,55 @@
       <div class="doc-header-inner">
         <div>
           <div class="doc-title"><em>Zombita</em></div>
-          <div class="doc-sub">A Self-Learning Agent Administering a Live Game World · Ritwik Sharma</div>
+          <div class="doc-sub">A Self-Learning Agent in an Online Game Community · Ritwik Sharma</div>
         </div>
         <div class="meta-col">
           <div class="meta-line">Built by <span>Ritwik Sharma (solo)</span></div>
-          <div class="meta-line">Status <span>Live · player-facing seasons since July 2026</span></div>
+          <div class="meta-line">Status <span>Live · second season, launched 10 October 2026</span></div>
           <div class="meta-line">Community <span>Private Project Zomboid (Build 42) server</span></div>
           <div class="meta-line">Stack <span>Python · FastAPI · PostgreSQL · Next.js · Lua</span></div>
           <div class="meta-line">Repository <span><a href="https://github.com/Ritwiksharma097/Zombita-PhD" target="_blank">github.com/Ritwiksharma097/Zombita-PhD</a></span></div>
-          <div class="meta-line">Documentation <span><a href="https://docs.google.com/document/d/1iBRQ1GAiwaiNtqzej_oCIdnx26S_KK9s/edit?usp=drive_link" target="_blank">Read Full Docs →</a></span></div>
         </div>
       </div>
     </div>
 
-    <div class="doc-banner" style="border-color:#c8a84b;">
-      <div class="doc-banner-label">Full Documentation Available</div>
-      <a href="https://docs.google.com/document/d/1iBRQ1GAiwaiNtqzej_oCIdnx26S_KK9s/edit?usp=drive_link" target="_blank" class="doc-banner-link" style="color:#c8a84b;border-color:#c8a84b;" onmouseover="this.style.background='#c8a84b';this.style.color='#0a0a0a'" onmouseout="this.style.background='transparent';this.style.color='#c8a84b'">Read Complete Technical and Architecture Documentation →</a>
-    </div>
-
     <div class="context-block">
       <div class="ctx-kicker">Research Context</div>
-      <div class="ctx-text">Zombita is the administrative layer of a private Project Zomboid community: a Discord agent, a web backend and community site, and a suite of custom in-game mods, sharing one PostgreSQL database of roughly one hundred tables. She perceives every message, forms a nightly per-person read in her own voice, keeps four distinct affective gauges toward the people she deals with, consolidates what she learns into a versioned living memory, adjudicates player claims with real stakes, and runs a closed-loop economy on an in-game-month heartbeat. The doctoral work is not to build this system. It is to turn it into a research instrument.</div>
+      <div class="ctx-text">Zombita is a self-learning agent in a private Project Zomboid community. The system around her is a Discord agent, a web backend and community site with its Live Ops pages, and a set of custom in-game mods, all on a PostgreSQL database of 253 tables. She answers players on Discord, in the game&rsquo;s chat and on an in-game phone. Every night she forms a read of each person who was active, every week she rewrites her living memory, and she writes a history of each day and a newspaper twice a week. She also judges player claims, and each verdict is only a recommendation to an admin. The community&rsquo;s second season is the first one run with the full system in place. It launched on 10 October 2026, after a public beta that opened on 21 September, and it is still running. In the thirty days up to 25 November, 225 members were active. But until December she did not hold the admin job. In the season&rsquo;s first 47 days the logs show 729 admin actions by people, and not one proposal of hers that waited for a human yes. So the humans did the admin work, ordinary code did the routine work, and she mostly talked to players, watched them and wrote about them. That changed on 7 December 2026, when part of the job was handed to her through one gate, described below. On 25 November 2026 the live server was checked, read-only, against everything I had claimed about it, and several of those claims were wrong. This page describes the system the way that check found it, and the changes since then are marked with their dates. The doctoral work is not to build this system. It is to turn it into a research instrument.</div>
     </div>
 
     <div class="sec"><div class="sec-rule"></div><div class="sec-title">The Governing Principle — The Model Proposes, the Engine Disposes</div></div>
 
     <div class="principle">
-      <div class="principle-q">The language model never holds the lever. It can only propose. A deterministic engine decides whether a proposal executes, and the engine is the only thing that can act.</div>
+      <div class="principle-q">The language model can only suggest an action, it never carries one out. A deterministic engine, which is just ordinary fixed code, decides whether a proposal goes ahead, and only the engine can actually act.</div>
       <div class="principle-body">
         The model&rsquo;s tools for any consequential action do not perform it. They record a structured proposal of what she wants to do and why. Ordinary deterministic code holds the connection to the game server, the treasury and the item-grant pipeline, and every consequential action passes through one function:
         <br><span class="principle-code">authorize(action, actor) → (allowed, reason)</span><br>
-        Today it implements the most conservative policy available: an action executes only when an authorised human admin confirms it. As autonomy is earned, only the body of this function changes, from &ldquo;a human confirmed this&rdquo; to &ldquo;this action, by this agent, with this track record, in this context, clears the bar.&rdquo; Disruptive operations are warn-first by construction, the most destructive require a typed confirmation phrase, and every proposal is written to a permanent audit record. That record is both the accountability surface today and the evidence base for opening the gate later.
+        Until 7 December 2026 it implemented the most conservative policy available: a proposal executed only when an authorised human admin confirmed it. Disruptive operations are warn-first by construction, the most destructive require a typed confirmation phrase, and every proposal is written to a permanent audit record.
+        <br><br>
+        That record holds 66 proposals, from 7 June to 10 October 2026, things like world wipes, item grants, restarts, whitelist and configuration changes. Admins approved 49, refused 7 and left 10 unanswered, and nothing ever went ahead without a human confirming it. But the record stops there. Its last entry is the wipe that started the season, and since then she has proposed nothing through it, even though it is still switched on. Almost every proposal was also an admin asking her for something and then confirming their own request, so the rate says very little about her judgment.
+        <br><br>
+        It stopped because the admins moved somewhere else. The work moved to the game&rsquo;s own admin panel and to Live Ops, the admin pages of the community website. Live Ops has a fixed list of in-game actions (301 in 39 modules when they were counted on 7 December 2026), and every use is logged with who did it, the arguments and the result. I built it with her in mind, because a web route is much easier for an agent to use than a game client, and the plan is that she eventually does her admin work through it. Until 7 December, though, she carried out those actions only when an admin told her to, and never on her own. Once her proposals are on that route, a human&rsquo;s action and a proposal of hers land in the same log, against the same fixed list, and agreement can be counted action by action. On 25 November the log had no entry for a proposal or a refusal.
+        <br><br>
+        On 7 December 2026 that changed. The gate is now one piece of code, <code>zombita_authority</code>, and every kind of action in it has its own mode: off, propose or auto. Off means she cannot do it. Propose means she writes the proposal and a human says yes or no. Auto means the code checks that kind of action&rsquo;s own rules and, if they hold, carries it out with no human click. The model still only proposes. On auto, the rules in code decide, and only the code acts. The first kinds on auto were small kinds of player help and restarts for a verified mod update. More kinds of player help have been added since, such as bringing a player&rsquo;s car back after a teleport. Restarts with players online, bans, and mod, config and whitelist changes stay propose-only, and so does money, apart from paying a player the listed reward for a job that broke, and a world wipe is never hers, not even as a proposal. Any admin can turn a kind of action down, or stop all of them at once. On the same day her conversation and her investigations moved to a stronger model, Opus 5.5, as a one-month trial. This handover is the starting point the PhD begins from, not part of a study.
+        <br><br>
+        The first case came the next morning. On 8 December 2026, at about 06:09 UTC, a player opened a ticket about a death that might have been the server&rsquo;s fault, and no admin was involved. The ticket investigator, running on Opus with read-only tools, gathered the evidence: the death record, the server&rsquo;s performance in the minute before, the connection and the rules check. It proposed a restore, marked its confidence as medium, and called the case borderline. Then the deterministic support rules checked their own conditions, decided on a full restore and carried it out. The model wrote the message to the player, and the player confirmed they had their things back. So the model proposed and the code decided. It is an entry in the operator&rsquo;s record, not study data.
+        <br><br>
+        Beside this gate there is a second kind of authority, and I keep the two apart. Some narrow actions run with no human click at all, but in none of them does the model decide. Ordinary code decides, based on limits I set. Counted from 6 to 25 November 2026, that is 129 restarts after a mod update, 26 routine restarts, 19 support cases where a character or lost items were restored, or a stuck player was freed, inside that player&rsquo;s own ticket, and 4 actions by the watchdog, a program that keeps an eye on the server and can undo a broken configuration and restart it. Older housekeeping and security rules act on their own too, and those have not been counted. Since December some of these, such as the restarts after a mod update and the watchdog&rsquo;s restarts, go through the gate as kinds of action on auto. One more exception is documented as such: on the public channel she can register or rename a player&rsquo;s own whitelist entry without confirmation.
+        <br><br>
+        The watchdog got it wrong, and was limited twice. On 6 November 2026 it restarted the server twice within half an hour, with 16 and then 22 players on, because it treated a full server as a stuck one. The next day the rule was changed, and now a busy server is only reported. On 10 November it restarted a healthy server with 12 players on, because it read an emptied console file as a boot that never finished. Two minutes later it was put into dry run, where it only reports what it would have done, and it stayed in dry run for almost a month. The same mistake came back three times on 11 and 12 November, and because of the dry run nothing happened. On 12 November a rule went into the engine that no setting can switch off, so if the running game shows any sign of life, the watchdog can only report. On 8 December 2026 it left dry run, this time through the gate. Its alarm now goes to an Opus investigation first, its restart is a kind of action of its own on auto, and the restart is refused if the game shows any sign of life or the check cannot be read.
       </div>
     </div>
 
     <div class="sec"><div class="sec-rule"></div><div class="sec-title">The Administrative Faculties as One Loop</div></div>
 
-    <div class="loop-line">perceive &rarr; form a nightly read of each person &rarr; the read moves trust, reputation and tomorrow&rsquo;s attention &rarr; trust governs whether she acts for someone &rarr; everything is consolidated nightly into a living memory &rarr; perceive</div>
+    <div class="loop-line">perceive &rarr; form a nightly read of each person &rarr; the read moves reputation, trust and how she feels toward them &rarr; trust weighs on how a claim of theirs is judged &rarr; about once a week, pending notes are folded into a new living memory &rarr; perceive</div>
 
     <div class="comp-grid">
       <div class="comp">
-        <div class="comp-title">Perception <span class="comp-badge">deterministic</span></div>
-        <div class="comp-desc">A rule-based scorer runs on every message and decides two things in one cheap pass: whether she should respond, and whether the message is worth remembering. Noise is dropped before any model is called. When she does speak, the model receives a context hint saying why the message mattered, so code decides salience and the model only renders the reply.</div>
-        <div class="comp-spec">Tier 1 direct address 0.90–1.00 · Tier 2 panic / drama / question to the room 0.55–0.75 · Tier 3 soft signal 0.15–0.35 · Tier 4 noise 0.00, no model called</div>
+        <div class="comp-title">Perception <span class="comp-badge">scored in code</span></div>
+        <div class="comp-desc">A deterministic scorer runs on every message and decides, in one cheap pass, whether it is worth remembering. Noise is dropped before any model is called. Whether she speaks is decided separately, and since 1 November 2026 that happens in three limited steps. A small model checks the message, a stronger model decides whether to answer, what to say and which read-only look-ups to make first, and a small model writes the words. Since 7 December 2026, in the Opus trial, the deciding and the writing are both done by Opus 5.5. Every decision is logged, 1,998 of them from 1 to 25 November, and she spoke in 1,442 of them.</div>
+        <div class="comp-spec">memory score on every message · screen &rarr; decide and look up &rarr; write · every decision logged with what it looked up</div>
       </div>
       <div class="comp">
         <div class="comp-title">Identity Resolution <span class="comp-badge">refuse over guess</span></div>
@@ -174,33 +180,33 @@
       </div>
       <div class="comp">
         <div class="comp-title">The Read of a Person <span class="comp-badge">nightly</span></div>
-        <div class="comp-desc">Every active day, for each active member, she forms a private read in her own voice, using the captured messages themselves, the person&rsquo;s real words and why each stood out, not event counts. It yields an archetype, a revised first-person opinion and a reputation change. Over a season this becomes an evidence-grounded theory of every regular, checkable against the verbatim record beneath it.</div>
-        <div class="comp-spec">archetype · first-person opinion · reputation delta · revised, not overwritten</div>
+        <div class="comp-desc">Every night, for each person active that day, she forms a read. The median is 67 people a night, and she has not missed a night this season. Her evidence is the messages captured that day, with the reason each one stood out, and also what the person did, so event counts, days in game, leaderboard places and jobs. Out of it come a reputation change, an archetype (a one-word label like &ldquo;Grinder&rdquo;), a public line about the person that is written to be funny and kept for a week, a private note on how far the person can be believed, and changes to how much she trusts them and how she feels toward them. And this is where the main rule does not apply. The model writes these values itself (the reputation change is capped at 20 points a night for players), and no engine checks them. The 25 November check found the read thinner than I had described it. Among the 88 people with ten or more reads, the archetype changed on 1.3 percent of nights, and &ldquo;Grinder&rdquo; covers 76 percent of all 3,086 reads. The reputation number mostly rewards talking, about 47 points per hundred chat messages against 0.8 for a finished job. Where she does change her mind is the private note, rewritten 656 times in 14 nights, and that text is the part the research reads.</div>
+        <div class="comp-spec">archetype · public line · private note · reputation change · only the latest values are kept; keeping every nightly read is a Year 1 task</div>
       </div>
       <div class="comp">
         <div class="comp-title">Four Affective Gauges <span class="comp-badge">hidden</span></div>
-        <div class="comp-desc">Mood is a volatile global register that colours her voice but is firewalled from decisions. Disposition is a slow per-person climate. Trust answers whether she would take your word. Respect answers whether you have earned her effort. They stay separate because collapsing them loses the distinctions an administrator makes. Trust gates whether a request is honoured at all, the social analogue of the authorisation seam.</div>
-        <div class="comp-spec">mood · disposition · trust · respect — all keyed to the canonical person, none shown to players</div>
+        <div class="comp-desc">Mood is global and changes fast. It colours her voice, and it sets some amounts in the economy within fixed limits. Then there are three more, kept for each person. Disposition is how she feels toward you. Trust is whether she would take your word, it is hidden from players, and it affects how a claim of yours is judged. Respect is whether you have earned her effort. I built them as separate gauges because I think a human admin keeps these things separate. But so far the data shows them moving together. Across the 159 people with a reputation that is not zero, trust, disposition, respect and the reputation number rank people almost the same way, with rank correlations from 0.89 to 0.95. And they mostly move one way, which is up. Over 14 nights trust went up 609 times and down 3. Mood has a fault of its own. It fades several times faster than it was designed to, and every monthly tick this season recorded it as neutral. That fault is not fixed yet.</div>
+        <div class="comp-spec">mood is global · disposition, trust and respect are kept per person · none shown to players</div>
       </div>
       <div class="comp">
         <div class="comp-title">The Nightly Pipeline <span class="comp-badge">bounded cost</span></div>
-        <div class="comp-desc">Notable moments accrue to a daily buffer at zero model cost. A cheap model distils the buffer into a dated summary. A strong model reads a bounded window of recent summaries and writes a reflection, which on a calm night is allowed to say that nothing needs attention. Periodically the strongest model performs the only operation allowed to rewrite, consolidating pending notes into a new version of the living memory.</div>
-        <div class="comp-spec">summaries kept verbatim · memory read-only to the world · every version retained</div>
+        <div class="comp-desc">Notable moments accrue to a daily buffer at zero model cost. A cheap model distils the buffer into a dated summary. A strong model reads a bounded window of recent summaries and writes a reflection, which on a calm night is allowed to say that nothing needs attention. About once a week the same model folds her pending notes into a new version of the living memory, the only step allowed to rewrite it. The living memory has stayed between 1,268 and 1,302 words since its second version of the season, but each weekly version keeps only 43 to 75 percent of the sentences before it. The admins read it and the next version reads it, but no reply uses it. Since late October 2026 one more step writes a history of each day from public events only, a few one-line entries a night and a longer entry each week. Daily lines are deleted after 14 days, and there is no monthly entry yet.</div>
+        <div class="comp-spec">summaries and reflections kept, 46 of 46 season nights · memory read by admins, used by no reply · every version kept</div>
       </div>
       <div class="comp">
-        <div class="comp-title">Economy and Treasury <span class="comp-badge">in-game-month heartbeat</span></div>
-        <div class="comp-desc">A closed loop with a central treasury: prices move inside authored bands with treasury state, demand, player wealth and recession; taxes rise as the treasury falls; scarcity is real; part of every transaction is destroyed. Once per in-game month she makes a single bounded judgment over a compact digest, which the engines execute across the catalogue at no marginal model cost.</div>
-        <div class="comp-spec">final price = base × treasury × demand × wealth × recession × her factor, clamped to the tier band</div>
+        <div class="comp-title">Economy and Treasury <span class="comp-badge">runs without her</span></div>
+        <div class="comp-desc">The economy runs with no human in the loop. It is a closed loop with a central treasury and a limited money supply, and prices move within set bands based on the treasury, demand, player wealth and recession conditions, with a pricing pass every six hours. She gets one limited say on prices per in-game month. It is built and switched on, but it gave nothing back in all 14 in-game months of this season, because of a fault found on 25 November. Her answer has to cover 61 shop-and-tier pairs, it got cut off at a fixed length limit, and each month was saved as no decision, so every price factor it controls stayed at 1.0. A fix was built and tested the same day, and a note of 7 December records it as fixed on 27 November. Whether it has moved a price since has not been checked. Money goes into the treasury, or part of a surplus is burned, only by rules approved on 23 September 2026, with her mood setting the share inside fixed limits. Neither rule had been triggered by 25 November. Since 11 December 2026 a weekly cycle with fixed numbers runs as well: once a week the treasury is topped up to 30 percent of its cap if it has fallen below that, and while there is more than 120 percent of the target money in the game, half of the weekly tax is burned.</div>
+        <div class="comp-spec">final price = base × treasury × demand × wealth × recession × her factor, clamped to the tier band · her factor stayed at 1.0 all season</div>
       </div>
       <div class="comp">
         <div class="comp-title">Judgment Engine <span class="comp-badge">filter, then judge</span></div>
-        <div class="comp-desc">She adjudicates player claims with real stakes, such as &ldquo;I lost my item, can I have it back?&rdquo;. A cheap model does the token-heavy reading and distils an evidence brief; a strong model gives a verdict over a few hundred pre-digested tokens, weighed against the player&rsquo;s history and standing. The safe default is to propose to a human rather than act.</div>
+        <div class="comp-desc">She adjudicates player claims with real stakes, such as &ldquo;I lost my item, can I have it back?&rdquo;. A cheap model does the token-heavy reading and distils an evidence brief; a strong model gives a verdict over a few hundred pre-digested tokens, weighed against the player&rsquo;s history and standing. Up to 25 November each verdict was only a recommendation to an admin, and this season to that date she judged 52 claims, called 35 of them suspicious, denied 10 and granted 7.</div>
         <div class="comp-spec">grant · deny · suspicious · any failure → suspicious → escalate to a human</div>
       </div>
       <div class="comp">
-        <div class="comp-title">Live Admin Channel <span class="comp-badge">peer operator</span></div>
-        <div class="comp-desc">A dedicated channel where she sits as a fifth admin, watching the human team run the server and learning the craft. A free pre-filter and a small fixed-window check decide whether she speaks; when she does, she first investigates with read-only tools (server status, console digest, log slices) and answers from the evidence. Every decision to speak or stay silent is logged.</div>
-        <div class="comp-spec">read-only toolkit · proposals only for actions · fixed windows + rolling summary = flat cost</div>
+        <div class="comp-title">Live Admin Channel <span class="comp-badge">read-only tools</span></div>
+        <div class="comp-desc">A dedicated channel where she sits as a fifth admin, and where she made her proposals. She answers there only when addressed. When she does answer, she first investigates with read-only tools (server status, console digest, log slices) and answers from the evidence. Every decision to speak or stay silent is logged. The human admins have mostly left it, though. It had 4,429 messages in September and only 25 in November up to the 25th, because the work moved to the game&rsquo;s own admin panel and to Live Ops.</div>
+        <div class="comp-spec">read-only toolkit · proposals only for actions · speaks when addressed · rolling summary = flat cost</div>
       </div>
     </div>
 
@@ -210,47 +216,53 @@
       <div class="zp p1">
         <div class="pnum">Runs autonomously</div>
         <div class="ptitle">No human in the loop per decision</div>
-        <div class="pimpl">Pricing, taxation, scarcity, sinks and the monthly economic judgment. Perception on every message. Identity and item resolution (resolve, ask or refuse). The nightly summary, reflection and memory consolidation. The per-person read and the affective gauges.</div>
+        <div class="pimpl">Pricing, with a pass every six hours, and the treasury rules. Her monthly say on prices, which is switched on but has given nothing back this season. Perception on every message, and the decision to reply. Identity and item resolution (resolve, ask or refuse). The nightly summary and reflection, and the weekly rewrite of the living memory. The per-person read and the gauges, which the model writes and no engine checks. The daily and weekly server history. And the narrow actions that ordinary code decides inside limits I set, listed under the governing principle above. Since 7 December 2026 that includes every kind of action the gate has on auto, each decided by its own rules in code.</div>
       </div>
       <div class="zp p2">
         <div class="pnum">Gated by design</div>
-        <div class="ptitle">Human confirmation required</div>
-        <div class="pimpl">Consequential server actions (broadcasts, restarts, stops, world resets, config edits), item grants, whitelist and access changes, and claim verdicts. This is the safety mechanism working as intended, and the mechanism that produces the evidence RQ1 needs.</div>
+        <div class="ptitle">Human confirmation for what she proposes</div>
+        <div class="pimpl">Every kind of action the gate has on propose waits for an authorised human. Restarts with players online, bans, and mod, config and whitelist changes stay propose-only, and so does money, apart from paying a player the listed reward for a job that broke, and a world wipe is never hers. Through the older admin-channel route she proposed nothing between the start of the season and 25 November. Up to that date, claim verdicts were only recommendations to an admin. Her newspaper drafts go to the admins. Of the 12 issues this season an admin approved 10, 2 went out with no recorded decision, and no issue has been edited or rejected by a human. The evidence RQ1 needs will come from her own proposals on the Live Ops route, from Year 1.</div>
       </div>
       <div class="zp p3">
         <div class="pnum">Accumulating</div>
-        <div class="ptitle">The record the research reads</div>
-        <div class="pimpl">A permanent audit of every proposal and its outcome, the versioned living memory, nightly reflections, per-person reads, and verbatim daily summaries beneath them. The same infrastructure that keeps the system accountable is the researcher&rsquo;s evidence base.</div>
+        <div class="ptitle">The record the system keeps</div>
+        <div class="pimpl">The confirmation record of her proposals, the Live Ops log, the gate&rsquo;s own log since 7 December, a log of every decision to reply or stay silent, every version of the living memory, and the nightly summaries and reflections. It keeps less than I had said. Only the latest per-person reads and gauge values survive, daily history lines are deleted after 14 days, and Discord text is not kept word for word. None of this is study data. No data is collected for the PhD until a university ethics approval is in place, and the study starts clean from that day.</div>
       </div>
     </div>
 
-    <div class="sec"><div class="sec-rule"></div><div class="sec-title">What the System Records — Standing Data Sources</div></div>
+    <div class="sec"><div class="sec-rule"></div><div class="sec-title">What the System Keeps, as of 25 November 2026</div></div>
 
     <table class="ev-table">
-      <tr><th>Source</th><th>Form</th><th>Supports</th></tr>
-      <tr><td>Authorisation audit record</td><td>Every proposal: content, stated reasoning, whether authorised, by whom, outcome</td><td>RQ1</td></tr>
-      <tr><td>Versioned living memory</td><td>Every version retained, with pending notes and consolidation events</td><td>RQ2</td></tr>
-      <tr><td>Per-person nightly reads</td><td>Archetype, first-person opinion and reputation change, with the evidence cited</td><td>RQ2</td></tr>
-      <tr><td>Daily summaries and verbatim capture</td><td>Kept permanently as ground truth beneath the interpreted layer</td><td>RQ2 · RQ3 accuracy audit</td></tr>
-      <tr><td>Economy and gauge time series</td><td>Treasury state, prices, trust, disposition and respect over time</td><td>Context for decisions</td></tr>
-      <tr><td>Admin-channel decisions</td><td>Every gate decision to speak or stay silent, and why</td><td>RQ1</td></tr>
+      <tr><th>Source</th><th>What it holds, and its state</th><th>Supports</th></tr>
+      <tr><td>Design journal</td><td>Dated handoff notes, change notes and incident reports. Kept since it went live, but not in a fixed format</td><td>How the system developed</td></tr>
+      <tr><td>Confirmation record</td><td>Every proposal she made to the admins: content, her reason, who answered, outcome. 66 entries, 7 June to 10 October 2026. None this season. An admin&rsquo;s reason for refusing is not stored</td><td>RQ1</td></tr>
+      <tr><td>Live Ops log</td><td>Every action through the web route: who, when, arguments, result. Running since 4 October 2026. No entry yet for a proposal or a refusal</td><td>RQ1</td></tr>
+      <tr><td>Other administration logs</td><td>Game admin commands, configuration edits, ticket decisions; restarts and their cause, watchdog incidents, support cases. Running, uneven. The configuration log keeps its last 500 entries. Discord moderation is not logged</td><td>RQ1</td></tr>
+      <tr><td>Reply decision log</td><td>Each decision to answer or stay silent: the lines she saw, her look-ups, her words, what was said after. Running since 1 November 2026, word for word</td><td>RQ1 · RQ2</td></tr>
+      <tr><td>Human review of her writing</td><td>Newspaper approvals and the review queue. About 70 decisions this season. Reasons for a rejection are not recorded</td><td>RQ3</td></tr>
+      <tr><td>Living memory</td><td>Each version of the document. Every version kept, 7 this season. Notes are deleted once folded into a version</td><td>RQ2</td></tr>
+      <tr><td>Per-person reads and gauges</td><td>Archetype, public line, private note, reputation; trust, disposition, respect. Only the latest values are kept</td><td>RQ2</td></tr>
+      <tr><td>Nightly summaries and reflections</td><td>One model-written summary and one reflection per night. Kept, 46 of 46 season nights. These are her interpretations, not facts</td><td>RQ2 · RQ3</td></tr>
+      <tr><td>What people said</td><td>Kept word for word: in-game chat, in-game phone messages, the admin channel. Not kept: the messages captured for the nightly read, and Discord text, of which one channel is stored and blanked after seven days</td><td>RQ2 · RQ3 accuracy checks</td></tr>
+      <tr><td>Server history and newspaper</td><td>A few lines per day, a weekly entry, every newspaper issue. History since late October 2026. Daily lines are deleted after 14 days. 4 weekly entries, no monthly one yet. Every newspaper issue is kept</td><td>RQ3</td></tr>
+      <tr><td>Interviews and season retellings</td><td>With players and human admins, between seasons, and members telling the season in their own words. Not started. After ethics approval</td><td>RQ1 · RQ3</td></tr>
     </table>
 
     <div class="sec"><div class="sec-rule"></div><div class="sec-title">System Scale</div></div>
 
     <div class="scale">
-      <div class="scale-cell"><div class="snum">~100</div><div class="slabel">PostgreSQL tables, one shared database</div></div>
+      <div class="scale-cell"><div class="snum">253</div><div class="slabel">PostgreSQL tables, one shared database</div></div>
       <div class="scale-cell"><div class="snum">3</div><div class="slabel">Connected surfaces: Discord, web, game server</div></div>
-      <div class="scale-cell"><div class="snum">4</div><div class="slabel">Hidden affective gauges per person</div></div>
-      <div class="scale-cell"><div class="snum">60</div><div class="slabel">Day seasonal cycle</div></div>
-      <div class="scale-cell"><div class="snum">20–30</div><div class="slabel">Active members in a population of hundreds</div></div>
+      <div class="scale-cell"><div class="snum">3</div><div class="slabel">Hidden gauges per person, plus a global mood</div></div>
+      <div class="scale-cell"><div class="snum">45&ndash;60</div><div class="slabel">Days players are told to expect; the reset is run by hand</div></div>
+      <div class="scale-cell"><div class="snum">225</div><div class="slabel">Members active in the thirty days to 25 November 2026</div></div>
     </div>
 
     <div class="comp-grid">
       <div class="comp">
         <div class="comp-title">Model Strategy <span class="comp-badge">cost scales with time</span></div>
-        <div class="comp-desc">A cheap, fast model handles high-frequency conversation. Careful models see only small, pre-filtered inputs on a slow clock: once a night, once an in-game month, or once per escalated claim. She speaks constantly and cheaply, and reasons rarely and well.</div>
-        <div class="comp-spec">Live conversation: GPT-4o-mini · Summaries: Claude Haiku · Reflection, admin replies, pricing, judgment: Claude Sonnet</div>
+        <div class="comp-desc">Code drops the noise before any model is called. Until 7 December 2026, in live conversation a small model screened and wrote, and a stronger model was called only to decide. Since then, in a one-month trial, Opus 5.5 handles her conversation, her investigations, the nightly work and the price table, and a small model still does the screening and the smaller jobs. The careful models otherwise see small, pre-filtered inputs on a slow clock: once a night, once an in-game month, or once per escalated claim.</div>
+        <div class="comp-spec">Opus 5.5 trial from 7 December 2026: replies, investigations, nightly work, price table · small model: screening and smaller jobs</div>
       </div>
       <div class="comp">
         <div class="comp-title">In-Game Presence <span class="comp-badge">custom mod suite</span></div>
@@ -260,7 +272,7 @@
     </div>
 
     <div class="doc-footer">
-      <div class="doc-footer-l">Zombita · Research Instrument · Ritwik Sharma · September 2026</div>
+      <div class="doc-footer-l">Zombita · Research Instrument · Ritwik Sharma · December 2026</div>
       <div class="doc-footer-r"><a href="https://github.com/Ritwiksharma097/Zombita-PhD" target="_blank">github.com/Ritwiksharma097/Zombita-PhD</a> &nbsp;·&nbsp; <a href="https://phd.ritwiksharma.com/" target="_blank">phd.ritwiksharma.com</a></div>
     </div>
 

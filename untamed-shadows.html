@@ -134,15 +134,15 @@
     <div class="doc-header">
       <div class="doc-header-inner">
         <div>
-          <div class="env-tag">Game Design · Second Fully Specified Design</div>
+          <div class="env-tag">Game Design · Separate Game Project</div>
           <div class="doc-title"><em>Untamed Shadows</em></div>
-          <div class="doc-sub">Open Social System · Faction Trust · Choices That Lock</div>
+          <div class="doc-sub">Open Territory · Factions · Choices That Lock</div>
         </div>
         <div class="meta-col">
-          <div class="meta-line">Engine <span>Unreal Engine (planned)</span></div>
+          <div class="meta-line">Engine <span>Unreal Engine 5.8</span></div>
           <div class="meta-line">Genre <span>Third-person stealth sandbox</span></div>
           <div class="meta-line">Setting <span>Wilderness, competing animal factions</span></div>
-          <div class="meta-line">Status <span>GDD v0.4 · design complete</span></div>
+          <div class="meta-line">Status <span>GDD v0.4 · in development since November 2026</span></div>
           <div class="meta-line">GDD <span><a href="https://docs.google.com/document/d/1TMiyFP1j3nB7OHsEDcf7FTNkO1Kvau9V/edit?usp=sharing" target="_blank">Read Full GDD →</a></span></div>
         </div>
       </div>
@@ -155,7 +155,7 @@
 
     <div class="context-block">
       <div class="ctx-kicker">Design Context</div>
-      <div class="ctx-text">Untamed Shadows is the second of two fully specified game designs that preceded the current doctoral framing. It is not one of the proposed study sites; it is documented here as design practice on the same underlying questions, approached from the side of play. Where Prison Sandbox is closed and individual, Untamed Shadows is open and collective: territory instead of a building, faction-level trust instead of personal trust, and choices in the middle of the game that permanently decide which allies exist at the end.</div>
+      <div class="ctx-text">Untamed Shadows is the second of two game designs that preceded the current doctoral framing, and since November 2026 it has been a separate game project in development. It is not one of the proposed study sites; it is documented here as design practice on the same underlying questions, approached from the side of play. Where Prison Sandbox is closed and individual, Untamed Shadows is open and collective: territory instead of a building, factions instead of single characters, and choices in the middle of the game that permanently decide which allies exist at the end.</div>
     </div>
 
     <div class="sec"><div class="sec-rule"></div><div class="sec-title">Design Rationale — A Contrasting Social System</div></div>
@@ -166,8 +166,8 @@
         <div class="rat-body">Prison Sandbox uses a closed, bounded population. Untamed Shadows uses open wilderness territory with permeable faction boundaries. The contrast is the point: the same questions about trust, information and consequence look different when the social space is open rather than closed.</div>
       </div>
       <div class="rat-card">
-        <div class="rat-title">Faction-level Trust — Group Propagation</div>
-        <div class="rat-body">Prison Sandbox models trust as an individual-level construct. Untamed Shadows models trust at the faction level — information credibility is mediated by group membership and inter-faction history. No faction shows a visible alignment score; full trust is granted only after direct aid to a faction leader, so trust is earned through action rather than bought.</div>
+        <div class="rat-title">Faction Alignment, Earned Through Action</div>
+        <div class="rat-body">Prison Sandbox models trust as an individual-level construct. In the Untamed Shadows design, no faction shows a visible alignment score, and full alignment is given only after direct aid to a faction leader, so it is earned through action rather than bought. An earlier idea, trust passed on through each faction as a group, is not in GDD v0.4, is not built, and is no longer the direction of the game.</div>
       </div>
       <div class="rat-card">
         <div class="rat-title">Act Structure — Consequence at Scale</div>
@@ -175,7 +175,7 @@
       </div>
       <div class="rat-card">
         <div class="rat-title">Engine Change — Portability</div>
-        <div class="rat-body">The agent simulation layer is designed to run beneath Unreal Engine's C++/Blueprints architecture as beneath Unity's C#. The design treats the social layer as engine-independent, the same stance the live system takes toward the games it administers.</div>
+        <div class="rat-body">The agent simulation layer is designed to run beneath Unreal Engine's C++/Blueprints architecture as beneath Unity's C#. The design treats the social layer as engine-independent, the same stance the live system takes toward the game it runs in.</div>
       </div>
     </div>
 
@@ -184,14 +184,14 @@
     <table class="contrast">
       <tr><th>Dimension</th><th>Prison Sandbox</th><th>Untamed Shadows</th></tr>
       <tr><td class="ct-a">Social topology</td><td class="ct-b">Closed bounded population, fixed agent count</td><td class="ct-c">Open territory, permeable faction boundaries</td></tr>
-      <tr><td class="ct-a">Trust unit</td><td class="ct-b">Individual-to-individual personal trust</td><td class="ct-c">Faction-level group trust propagation</td></tr>
+      <tr><td class="ct-a">Trust unit</td><td class="ct-b">Individual-to-individual personal trust</td><td class="ct-c">Faction alignment, earned by helping a leader</td></tr>
       <tr><td class="ct-a">Information flow</td><td class="ct-b">Rumor chains through close proximity</td><td class="ct-c">Territorial intelligence across faction domains</td></tr>
       <tr><td class="ct-a">Consequence scope</td><td class="ct-b">Moment-to-moment: NPC death, route closure</td><td class="ct-c">Structural: Act 2 choices reshape Act 3 world</td></tr>
-      <tr><td class="ct-a">Engine</td><td class="ct-b">Unity · C# · top-down 2D/3D</td><td class="ct-c">Unreal Engine (planned) · third-person</td></tr>
+      <tr><td class="ct-a">Engine</td><td class="ct-b">Unity · C# · top-down 2D/3D</td><td class="ct-c">Unreal Engine 5.8 · third-person</td></tr>
       <tr><td class="ct-a">Role now</td><td class="ct-b">Synthetic environment for RQ4</td><td class="ct-c">Design practice; not a proposed study site</td></tr>
     </table>
 
-    <div class="sec"><div class="sec-rule"></div><div class="sec-title">Faction Architecture — Social Agent Groups</div></div>
+    <div class="sec"><div class="sec-rule"></div><div class="sec-title">Earlier Faction Trust Idea (Not in GDD v0.4, Not Built)</div></div>
 
     <div class="faction-grid">
       <div class="faction-card"><div class="faction-name">The Wolves</div><div class="faction-type">Trust: Territory-bound</div><div class="faction-desc">Share information freely within pack, withhold from all others. High intra-group reliability, near-zero inter-group. Models tight social trust with sharp external boundary.</div></div>
@@ -204,18 +204,18 @@
 
     <table class="var-table">
       <tr><td class="vt-a">Inter-faction information gaps</td><td class="vt-b">Different factions hold incompatible information about shared territory. The player cannot verify without traversal. Models information reliability variance at the group level.</td><td class="vt-c badge-p1">Reliability</td></tr>
-      <tr><td class="vt-a">Faction trust accumulation</td><td class="vt-b">Trust built through side missions and sustained presence. Trust with one faction affects credibility with rivals. Models how group-level trust propagates and conflicts.</td><td class="vt-c badge-p2">Trust</td></tr>
+      <tr><td class="vt-a">Faction trust accumulation</td><td class="vt-b">An earlier idea, not in GDD v0.4 and not built. Trust built through side missions and sustained presence. Trust with one faction affects credibility with rivals. Models how group-level trust propagates and conflicts.</td><td class="vt-c badge-p2">Trust</td></tr>
       <tr><td class="vt-a">Act 2 → Act 3 consequence</td><td class="vt-b">Structural narrative bifurcation based on accumulated faction choices. Irreversibility at the scale of the whole story rather than the single encounter.</td><td class="vt-c badge-p3">Permanence</td></tr>
       <tr><td class="vt-a">Cross-engine framework layer</td><td class="vt-b">The social simulation layer is specified independently of the engine, so the same rules could sit beneath either game.</td><td class="vt-c badge-p1">Portability</td></tr>
     </table>
 
     <div class="status-note">
       <div class="status-label">Implementation Status</div>
-      <div class="status-text">The game design document (v0.4) is complete, with a tracked list of open design questions. Implementation is not part of the proposed doctoral work.</div>
+      <div class="status-text">The game design document (v0.4) is still a living document, with a tracked list of open design questions. Since November 2026 the game has been in development in Unreal Engine 5.8 as a separate project. One mission and a free-roam version of the map are playable in internal builds, and it uses no language model at runtime. Implementation is not part of the proposed doctoral work.</div>
     </div>
 
     <div class="doc-footer">
-      <div class="doc-footer-l">Untamed Shadows · Game Design · Ritwik Sharma · September 2026</div>
+      <div class="doc-footer-l">Untamed Shadows · Game Design · Ritwik Sharma · November 2026</div>
       <div class="doc-footer-r"><a href="https://phd.ritwiksharma.com/" target="_blank">phd.ritwiksharma.com</a> &nbsp;·&nbsp; <a href="https://github.com/Ritwiksharma097/Zombita-PhD" target="_blank">GitHub: Zombita</a></div>
     </div>
 

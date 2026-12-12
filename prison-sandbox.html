@@ -134,7 +134,7 @@
           <div class="meta-line">Engine <span>Unity · C#</span></div>
           <div class="meta-line">Genre <span>Top-down sandbox</span></div>
           <div class="meta-line">Setting <span>Closed prison population</span></div>
-          <div class="meta-line">Status <span>Designed · prototype in development</span></div>
+          <div class="meta-line">Status <span>Working proof of concept · November 2026</span></div>
           <div class="meta-line">GDD <span><a href="https://docs.google.com/document/d/15LDgsuORLPyxRyGAgXJ7WoSfIwMVSVzv/edit?usp=sharing" target="_blank">Read Full GDD →</a></span></div>
         </div>
       </div>
@@ -147,7 +147,7 @@
 
     <div class="context-block">
       <div class="ctx-kicker">Research Instrument Context</div>
-      <div class="ctx-text">Prison Sandbox is not documented here as a game pitch. In the doctoral project it is the synthetic world for RQ4: a closed prison ecosystem with a finite, non-replenishing population, hidden per-character reliability, and structurally irreversible consequence. Rather than rebuilding the whole live system for simulated inhabitants, the final phase reimplements only the component most likely to depend on the inhabitants being real, the formation of a per-character read, and asks whether season accounts built on it hold up under the same criteria as the live study.</div>
+      <div class="ctx-text">Prison Sandbox is not documented here as a game pitch. In the doctoral project it is the synthetic world for RQ4: a closed prison with a limited cast, where the dead are replaced only from a small fixed reserve, and once that is gone, not at all. Each character has a hidden reliability as a source, and a death is permanent within a run. Rather than rebuilding the whole live system for simulated inhabitants, the final phase reimplements only the component most likely to depend on the inhabitants being real, the formation of a per-character read, and asks whether season accounts built on it hold up under the same criteria as the live study.</div>
     </div>
 
     <div class="sec"><div class="sec-rule"></div><div class="sec-title">Role in the Doctoral Project — The RQ4 Diagnostic</div></div>
@@ -167,7 +167,7 @@
       </div>
       <div class="rat-card">
         <div class="rat-title">Termination, Resolution, Ending</div>
-        <div class="rat-body">Termination is mechanical (escape, transfer or death). Resolution does not happen; the gangs are still at war the day after the player goes over the fence. The ending is the chronicle written from the record afterwards. The same separation frames the live study, where a sixty-day clock ends a season that does not resolve.</div>
+        <div class="rat-body">Termination is mechanical (escape, transfer or death). Resolution does not happen; the gangs are still at war the day after the player goes over the fence. The ending is the chronicle written from the record afterwards. The same separation frames the live study, where a reset run by hand ends a season that does not resolve.</div>
       </div>
     </div>
 
@@ -176,7 +176,7 @@
     <div class="rationale-grid">
       <div class="rat-card">
         <div class="rat-title">Closed Population — Variable Isolation</div>
-        <div class="rat-body">A fixed cast of fifty prisoners, eight guards and five staff, with a limited reserve pool. Once the reserve is exhausted, nobody replaces the dead, and a depleted prison can collapse. Because the population cannot be topped up, the social network stays measurable and its evolution can be attributed to what agents did rather than to population flux.</div>
+        <div class="rat-body">The design calls for a fixed cast of fifty prisoners, eight guards and five staff, with a limited reserve pool. The proof of concept runs a prototype cast of 22. Once the reserve is exhausted, nobody replaces the dead, and a depleted prison can collapse. Because the population can only be topped up from that fixed reserve, the social network stays measurable and its evolution can be attributed to what agents did rather than to population flux.</div>
       </div>
       <div class="rat-card">
         <div class="rat-title">Escape Objective — Information-Seeking Behavior</div>
@@ -195,7 +195,7 @@
     <div class="sec"><div class="sec-rule"></div><div class="sec-title">Design Variable Mapping</div></div>
 
     <table class="var-table">
-      <tr><td class="vt-a">Closed inmate population</td><td class="vt-b">A fixed, non-replenishing cast lets social network structure be measured precisely. Population closure is a methodological requirement, not a narrative convenience.</td><td class="vt-c badge-p1">Closure</td></tr>
+      <tr><td class="vt-a">Closed inmate population</td><td class="vt-b">A fixed cast, topped up only from a small reserve, lets social network structure be measured precisely. Population closure is a methodological requirement, not a narrative convenience.</td><td class="vt-c badge-p1">Closure</td></tr>
       <tr><td class="vt-a">Faction-stratified information access</td><td class="vt-b">Inmates, guards, and faction leaders have non-overlapping information states. Information reliability varies systematically by social position — modeling the trust-stratified propagation the framework formalises.</td><td class="vt-c badge-p2">Reliability · Trust</td></tr>
       <tr><td class="vt-a">Permanent NPC death</td><td class="vt-b">Irreversible removal of an agent and their associated narrative thread. The loss is structurally significant: quests, alliances and information that lived with that character are gone for the run.</td><td class="vt-c badge-p3">Permanence</td></tr>
       <tr><td class="vt-a">Contradictory escape routes</td><td class="vt-b">Multiple agents offer structurally incompatible information about escape paths. The player cannot validate information externally. This operationalises information reliability variance as the primary navigation constraint.</td><td class="vt-c badge-p1">Reliability</td></tr>
@@ -213,11 +213,11 @@
 
     <div class="status-note">
       <div class="status-label">Implementation Status</div>
-      <div class="status-text">The full game design is specified and a prototype is in development; a seeded agent simulation of its information layer already runs (see <a href="simulation-doc.html" style="color:inherit;">Agent Simulation</a>). In the doctoral plan, the RQ4 port of the per-character read takes place in Year 4, after the live-site questions have been answered.</div>
+      <div class="status-text">In September this environment was a design document. It is now a working proof of concept, built in November 2026. It is a single-player game driven by a deterministic simulation. A prototype cast of 22 characters follows routines and trait-driven wants. The 16 prisoners pass on rumours that change as they are retold, and each prisoner keeps the first version they heard. The guards and staff do not hold any beliefs at all. Every run is seeded and replays exactly the same on the same build, and the simulation keeps a record of what really happened, separate from what each prisoner has heard. An inspector puts a prisoner&rsquo;s belief next to the true original of the same rumour, and a rule-based chronicler turns the record into a written history that sets the official account against the true one. It passes 716 simulation tests and 146 Unity editor tests, and it has been through 6,400 scripted runs. Now, what it does not have. Nobody has playtested it yet. It has no language model and no administrator agent, and Zombita&rsquo;s per-character read has not been ported to it yet. That port is the RQ4 work, planned for Year 4, after the live-site questions have been answered. The earlier browser prototype of the information layer is documented under <a href="simulation-doc.html" style="color:inherit;">Agent Simulation</a>.</div>
     </div>
 
     <div class="doc-footer">
-      <div class="doc-footer-l">Prison Sandbox · Synthetic Environment (RQ4) · Ritwik Sharma · September 2026</div>
+      <div class="doc-footer-l">Prison Sandbox · Synthetic Environment (RQ4) · Ritwik Sharma · November 2026</div>
       <div class="doc-footer-r"><a href="https://phd.ritwiksharma.com/" target="_blank">phd.ritwiksharma.com</a> &nbsp;·&nbsp; <a href="https://github.com/Ritwiksharma097/Zombita-PhD" target="_blank">GitHub: Zombita</a></div>
     </div>
 
